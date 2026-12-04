@@ -26,14 +26,13 @@ if [[ "$1" != "--check" ]]; then
   (cd scripts/motion && npm install --silent)
   mkdir -p RAW exports work
   # Style reference videos live on the repo's GitHub release (too big for git).
-  if ! ls references/*.mp4 >/dev/null 2>&1; then
-    if command -v gh >/dev/null && gh auth status >/dev/null 2>&1; then
-      echo "Downloading style reference videos from the GitHub release…"
-      gh release download style-references --pattern "*.mp4" --dir references || echo "  (couldn't download — see README)"
-    else
-      echo "Style reference videos not found. Install the GitHub CLI (brew install gh), run 'gh auth login', then ./setup.sh again."
+  REL="https://github.com/luigi-arch/sidestreet-video-editor/releases/download/style-references"
+  for f in Lassana_SideStreet_v1.mp4 1105_broll_subs.mp4 1111.mp4; do
+    if [[ ! -f "references/$f" ]]; then
+      echo "Downloading style reference $f…"
+      curl -L --fail -s -o "references/$f" "$REL/$f" || { rm -f "references/$f"; echo "  (couldn't download $f)"; }
     fi
-  fi
+  done
 fi
 
 echo "== Checking =="
@@ -48,5 +47,5 @@ check "Node + puppeteer-core"        '[[ -d scripts/motion/node_modules/puppetee
 check "Google Chrome"                '[[ -d "/Applications/Google Chrome.app" ]]'             "install Chrome from google.com/chrome"
 check "Swift (for gaze detection)"   'command -v swift'                                       "run: xcode-select --install"
 check "Folders RAW/ work/ exports/"  '[[ -d RAW && -d work && -d exports ]]'                  "run ./setup.sh"
-check "Style reference videos"       'ls references/Lassana_SideStreet_v1.mp4'                "run ./setup.sh (needs gh auth login)"
+check "Style reference videos"       'ls references/Lassana_SideStreet_v1.mp4'                "run ./setup.sh"
 if [[ $ok == 1 ]]; then echo "All set. Open this folder in Claude Code and paste NEW_VIDEO_PROMPT.md."; else echo "Fix the ✗ items above."; exit 1; fi

@@ -20,22 +20,15 @@ Everything runs on your own Mac. Footage is never uploaded anywhere.
 
 - A **Mac with Apple Silicon** (M1 or later) and about 10 GB of free space.
 - **Claude Code**: the Claude desktop app (Code tab), signed in to a Claude account with Claude Code access.
-- **Homebrew** ([brew.sh](https://brew.sh)), **Google Chrome**, and access to this private GitHub repo.
+- **Homebrew** ([brew.sh](https://brew.sh)) and **Google Chrome**.
 
 ## Set up (once, about 10 minutes)
 
-1. Install the GitHub CLI and sign in, if you haven't already:
+1. Clone the repo somewhere permanent, e.g. your Desktop:
    ```bash
-   brew install gh
+   cd ~/Desktop && git clone https://github.com/luigi-arch/sidestreet-video-editor.git EDITOR
    ```
-   ```bash
-   gh auth login
-   ```
-2. Clone the repo somewhere permanent, e.g. your Desktop:
-   ```bash
-   cd ~/Desktop && gh repo clone luigi-arch/sidestreet-video-editor EDITOR
-   ```
-3. Run the setup:
+2. Run the setup:
    ```bash
    cd ~/Desktop/EDITOR && ./setup.sh
    ```
@@ -81,6 +74,7 @@ Share those improvements through git so the whole team gets them.
 - **Before starting a video:** `git pull` to get the latest toolkit.
 - **After a video, if Claude changed the toolkit** (anything in `scripts/`, `rules.md`, `CLAUDE.md`):
   ask Claude to "commit and push the toolkit changes". To see what changed, use `git status`.
+  Pushing needs write access to the repo (ask Luigi to add you as a collaborator), or open a pull request.
 - **Never committed:** footage, exports and working files. `.gitignore` keeps `RAW/`, `exports/` and
   `work/` (except the worked example) out of git automatically.
 - **New style reference videos:** add them to the `style-references` release on GitHub, not to git.
