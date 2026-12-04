@@ -21,6 +21,10 @@ import wave
 
 import numpy as np
 
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from tools import FFMPEG  # noqa: E402
+
 SR = 48000
 rng = np.random.default_rng(11)
 
@@ -156,7 +160,7 @@ def voice_gain(voice_path, n, depth_db=-18.0, look=0.12, release=0.30, thr_db=-4
     """Gain curve that pulls SFX down wherever the voice is active, starting `look` s BEFORE each
     word (so a hit can never land on a soft onset like "Four") and releasing slowly afterwards."""
     import subprocess
-    x = np.frombuffer(subprocess.run(["/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg", "-v", "error", "-i", voice_path,
+    x = np.frombuffer(subprocess.run([FFMPEG, "-v", "error", "-i", voice_path,
                                       "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
                                      capture_output=True, check=True).stdout, np.float32)
     hop = 160

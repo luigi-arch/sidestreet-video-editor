@@ -14,7 +14,9 @@ import sys
 
 import numpy as np
 
-FF = "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg"
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from tools import FFMPEG as FF  # noqa: E402
 SR = 8000
 W, H = 54, 96
 
