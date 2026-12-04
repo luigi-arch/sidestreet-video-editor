@@ -1,0 +1,16 @@
+# One name or term per line. Fed to Whisper as spelling hints and used for caption checks.
+SideStreet
+Malta
+Valletta
+Sliema
+St Julian's
+Gozo
+Mdina
+Daniel Spiteri
+Żabbar
+Mater Dei
+Visegrád24
+ISIS
+SideStreet
+MaltaToday
+Newsbook

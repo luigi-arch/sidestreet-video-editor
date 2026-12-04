@@ -1,0 +1,21 @@
+# Footage, renders and per-video working files stay on each person's Mac (GBs, and often unpublished).
+RAW/
+exports/
+handover/
+
+# Per-video working files: keep only the worked example's build scripts.
+work/*
+!work/terror/
+work/terror/*
+!work/terror/build_edl.py
+!work/terror/build_timeline.py
+!work/terror/photos.json
+
+# Style reference videos are attached to the GitHub release instead (setup.sh downloads them).
+references/*.mp4
+
+# Installed / generated
+scripts/motion/node_modules/
+__pycache__/
+*.pyc
+.DS_Store

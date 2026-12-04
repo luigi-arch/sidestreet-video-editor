@@ -1,0 +1,52 @@
+{
+ "accused": {
+  "file": "RAW/photos/09_tvm_spiteri_nov16.jpg",
+  "credit": "Photo: TVM News",
+  "tag": "Daniel Spiteri, 21",
+  "ar": 1.0,
+  "pos": "56% 35%"
+ },
+ "court": {
+  "file": "RAW/photos/02_newsbook_law_courts.jpg",
+  "credit": "Photo: Miguela Xuereb / Newsbook",
+  "tag": "Law Courts \u00b7 Valletta",
+  "ar": 0.78
+ },
+ "sitting": {
+  "file": "RAW/photos/03_maltatoday_spiteri_cover.png",
+  "credit": "Photo: MaltaToday",
+  "tag": "Court of Magistrates",
+  "ar": 0.5627
+ },
+ "nextsitting": {
+  "file": "RAW/photos/07_independent_law_courts_columns.jpg",
+  "credit": "Photo: The Malta Independent",
+  "tag": "Law Courts",
+  "ar": 0.62
+ },
+ "intl1": {
+  "file": "RAW/photos/intl/02_visegrad24_facebook.png",
+  "credit": "Facebook / Visegrad24",
+  "tag": "Visegr\u00e1d24 \u00b7 12 Nov",
+  "ar": 0.89,
+  "pos": "50% 0%",
+  "w": 820,
+  "blurRects": [
+   [
+    0.49,
+    0.0,
+    0.51,
+    0.63
+   ]
+  ],
+  "origin": "50% 0%"
+ },
+ "intl2": {
+  "file": "RAW/photos/intl/03_tracterrorism.png",
+  "credit": "X / @TracTerrorism",
+  "tag": "TRAC \u00b7 US \u00b7 4 Nov",
+  "ar": 0.8,
+  "pos": "50% 0%",
+  "w": 760
+ }
+}
