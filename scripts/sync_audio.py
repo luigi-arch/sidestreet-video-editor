@@ -13,7 +13,9 @@ import sys
 
 import numpy as np
 
-FFMPEG = "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg"
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from tools import FFMPEG, FFPROBE  # noqa: E402
 SR = 8000
 
 
@@ -48,7 +50,7 @@ def xcorr_offset(a, b):
 
 
 def duration(path):
-    r = subprocess.run(["/opt/homebrew/opt/ffmpeg-full/bin/ffprobe", "-v", "error", "-show_entries", "format=duration",
+    r = subprocess.run([FFPROBE, "-v", "error", "-show_entries", "format=duration",
                         "-of", "csv=p=0", path], capture_output=True, text=True, check=True)
     return float(r.stdout)
 

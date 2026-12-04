@@ -11,7 +11,8 @@ Claude never loads video into context. It works from transcripts and drives FFmp
 - `work/<clip>/`: per-clip working files: `words.json`, `silences.json`, `transcript.md`, `edl.json`.
 - `exports/`: finished renders, `.srt` captions, `.edl` timelines.
 
-## Tools (already installed)
+## Tools (Mac or Linux)
+Scripts find their tools through `scripts/tools.py` (Mac Homebrew paths, or Linux PATH / `/opt/whisper.cpp`; env overrides `FFMPEG`, `WHISPER_CLI`, `WHISPER_MODEL`, `CHROME_PATH`). Run `python3 scripts/tools.py` to see what was found. Fonts for the graphics are bundled in `assets/fonts/`.
 - `ffmpeg-full` at `/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg` (has libass for captions). `ve.py` uses it automatically.
 - `whisper-cli` (whisper.cpp, Metal-accelerated) with model `~/.cache/whisper.cpp/ggml-large-v3-turbo-q5_0.bin`.
 - Python 3 (macOS system Python) with numpy, Node (puppeteer-core in `scripts/motion`), Google Chrome, and Swift (Xcode Command Line Tools). `./setup.sh --check` confirms everything is in place.
@@ -90,6 +91,8 @@ Whisper tip: always use `-mc 0` (already set in ve.py). Without it, Whisper loop
 **Maps:** the `flightmap` component is a full-screen dark map with real lat/lon, a grid and reference cities. A plane banks along a curved route with a dashed trail, the camera follows it then pulls back, and it shows a distance label. Pair it with the `flyby` sound effect. Don't leave a black scene with a single line of text on screen for more than about 1.5 s. Cut back to the speaker or animate something.
 
 **International posts:** X needs a login to search. Visegrád24 also posts to Instagram and Facebook, and their public embeds can be screenshotted with puppeteer (see `RAW/photos/intl/credits.json`). Always blur ISIS flags and fighters (`blurRects`).
+
+**Cloud sessions (iPad users, see IPAD.md):** Linux, 4 CPUs, no GPU. `scripts/cloud_setup.sh` installs everything (it runs from the environment setup script and the SessionStart hook in `.claude/settings.json`). Get footage with `python3 scripts/fetch.py "<Dropbox/Drive share link>"` into `RAW/`. Hand finished videos back with `python3 scripts/deliver.py exports/<file>.mp4`: it pushes a phone-sized copy to a `deliveries/<name>` branch and prints the link, and refuses in a public repo. Use `scripts/gaze.py` instead of `gaze.swift` (same CSV, calibrated to the same 20° rule, about 90% agreement), then double-check glances on frame strips. Working files vanish when the session ends, so deliver each version as soon as it passes the checks.
 
 **Laptop glances:** extract frames at 10 fps to `work/<clip>/gaze/` (file number = time × 10), then run `swift scripts/gaze.swift work/<clip>/gaze > work/<clip>/gaze.csv`. A head pitch of 20° or more means he's looking down at the laptop. Trim those frames from take heads and tails, and cover any during speech with photos or graphics.
 

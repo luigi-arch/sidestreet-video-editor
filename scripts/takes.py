@@ -14,9 +14,9 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FFMPEG = "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg"
-WHISPER = "/opt/homebrew/bin/whisper-cli"
-MODEL = os.path.expanduser("~/.cache/whisper.cpp/ggml-large-v3-turbo-q5_0.bin")
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from tools import FFMPEG, WHISPER, MODEL  # noqa: E402
 PRE, POST = 0.08, 0.15     # air kept before the first / after the last word
 
 

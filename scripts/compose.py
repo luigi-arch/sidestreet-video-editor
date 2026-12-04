@@ -15,7 +15,9 @@ import wave
 
 import numpy as np
 
-FFMPEG = "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg"
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from tools import FFMPEG  # noqa: E402
 SR = 48000
 
 

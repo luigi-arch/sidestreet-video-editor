@@ -25,13 +25,8 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FFMPEG_FULL = "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg"
-FFMPEG = FFMPEG_FULL if os.path.exists(FFMPEG_FULL) else (shutil.which("ffmpeg") or "ffmpeg")
-FFPROBE = os.path.join(os.path.dirname(FFMPEG), "ffprobe")
-if not os.path.exists(FFPROBE):
-    FFPROBE = shutil.which("ffprobe") or "ffprobe"
-WHISPER = shutil.which("whisper-cli") or "/opt/homebrew/bin/whisper-cli"
-MODEL = os.path.expanduser("~/.cache/whisper.cpp/ggml-large-v3-turbo-q5_0.bin")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tools import FFMPEG, FFPROBE, WHISPER, MODEL  # noqa: E402  (Mac or Linux)
 
 # Defaults; rules.md is the human-readable source of truth, edl.json can override per job.
 DEFAULTS = {
@@ -70,7 +65,14 @@ def probe(path):
     for s in d["streams"]:
         if s["codec_type"] == "video" and "width" not in info:
             num, den = (s.get("avg_frame_rate") or s.get("r_frame_rate") or "30/1").split("/")
-            info.update(width=s["width"], height=s["height"], vcodec=s["codec_name"],
+            w, h = s["width"], s["height"]
+            # Cameras often store a portrait shot as landscape + a rotation tag. ffmpeg auto-rotates
+            # when decoding, so report the size as displayed.
+            rot = next((int(sd.get("rotation", 0)) for sd in s.get("side_data_list", []) if "rotation" in sd),
+                       int(s.get("tags", {}).get("rotate", 0) or 0))
+            if abs(rot) % 180 == 90:
+                w, h = h, w
+            info.update(width=w, height=h, vcodec=s["codec_name"],
                         fps=round(float(num) / float(den or 1), 3))
         elif s["codec_type"] == "audio" and "acodec" not in info:
             info.update(acodec=s["codec_name"], sample_rate=int(s.get("sample_rate", 48000)),
@@ -237,7 +239,8 @@ def merged_keeps_opts(keeps):
             continue
         p = out[-1] if out else None
         if p and 0 <= k["start"] - p["end"] < 0.02 and k.get("zoom", 1.0) == p.get("zoom", 1.0) \
-                and k.get("focus") == p.get("focus"):
+                and k.get("focus") == p.get("focus") and k.get("source") == p.get("source") \
+                and k.get("audio_src") == p.get("audio_src"):
             p["end"] = max(p["end"], k["end"])
         else:
             out.append(k)
@@ -341,7 +344,9 @@ def cmd_render(a):
                            "-i", "color=c=black:s=%dx%d:r=%s" % (W, H, grid)]
                     vf = ["tpad=stop_mode=clone:stop=10", "trim=end_frame=%d" % nfr, "setpts=N/(%s*TB)" % grid]
                 else:
-                    cmd = [FFMPEG, "-y", "-hide_banner", "-ss", "%.6f" % (s - pre), "-t", "%.6f" % (pre + d + 0.5), "-i", src]
+                    # "source": per-piece video file (multi-clip edits); times are in that file
+                    vsrc = os.path.join(ROOT, k["source"]) if k.get("source") else src
+                    cmd = [FFMPEG, "-y", "-hide_banner", "-ss", "%.6f" % (s - pre), "-t", "%.6f" % (pre + d + 0.5), "-i", vsrc]
                     # exactly nfr frames with continuous timestamps: pad by cloning if the decoder
                     # comes up short, trim if long, then renumber. No holes for players that assume CFR.
                     vf = ["trim=start=%.6f" % pre, "setpts=PTS-STARTPTS"] + vf_for(k) + [

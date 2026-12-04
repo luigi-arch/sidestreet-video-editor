@@ -16,13 +16,14 @@ import numpy as np
 
 sys.path.insert(0, __import__("os").path.dirname(__file__))
 import check_sync as cs  # noqa: E402
+from tools import FFPROBE  # noqa: E402
 
 FPS = 30
 
 
 def main():
     out, src, mic, edl_path = sys.argv[1:5]
-    pk = subprocess.run(["/opt/homebrew/opt/ffmpeg-full/bin/ffprobe", "-v", "error", "-select_streams", "v", "-show_entries",
+    pk = subprocess.run([FFPROBE, "-v", "error", "-select_streams", "v", "-show_entries",
                          "packet=pts_time", "-of", "csv=p=0", out], capture_output=True, text=True).stdout
     p = sorted(float(l.strip().strip(",")) for l in pk.splitlines() if l.strip())
     bad = [(round(p[i], 3), round(p[i + 1] - p[i], 4)) for i in range(len(p) - 1) if abs(p[i + 1] - p[i] - 1 / FPS) > 0.002]

@@ -12,7 +12,8 @@ vertical video. It:
 - adds sound design
 - checks lip sync and every frame before it hands you the file.
 
-Everything runs on your own Mac. Footage is never uploaded anywhere.
+On a Mac, everything runs on your own computer and footage is never uploaded anywhere.
+**On an iPad?** It works too, in a Claude Code cloud session: see [IPAD.md](IPAD.md). Note that the footage then goes to the cloud.
 
 ---
 
@@ -55,6 +56,7 @@ A typical 70–90 second video takes 2–4 rounds of notes.
 | | |
 |---|---|
 | `NEW_VIDEO_PROMPT.md` | The prompt to start a new video. Fill it in and paste it into Claude. |
+| `IPAD.md` | How to edit from an iPad (cloud sessions): setup, getting footage in, downloading the result. |
 | `rules.md` | **House style**: pacing, captions, graphics, sound, legal framing. Edit it to change how videos are cut. |
 | `CLAUDE.md` | Technical instructions Claude reads automatically: the pipeline, tools, and hard-won fixes for sync and glitches. Leave it unless you know why. |
 | `setup.sh` | Installs and checks everything. |
